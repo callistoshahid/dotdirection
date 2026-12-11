@@ -73,7 +73,12 @@
         box-shadow: 0 30px 80px rgba(15, 23, 42, 0.35);
         transform: translateY(14px) scale(0.96);
         transition: transform 0.28s ease;
-        overflow: hidden;
+        max-height: calc(100vh - 2rem);
+        max-height: calc(100dvh - 2rem);
+        overflow-y: auto;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
     }
 
     .live-event-modal.is-open .live-event-panel {
@@ -212,11 +217,13 @@
         if (!openBtn || !modal || !closeBtn) return;
 
         function openModal() {
+            document.body.style.overflow = 'hidden';
             modal.classList.add('is-open');
             modal.setAttribute('aria-hidden', 'false');
         }
 
         function closeModal() {
+            document.body.style.overflow = '';
             modal.classList.remove('is-open');
             modal.setAttribute('aria-hidden', 'true');
         }
